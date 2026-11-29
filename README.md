@@ -1,3 +1,96 @@
+# Instalación y configuración del Backend
+
+## 1. Tecnologías utilizadas
+
+El backend del Sistema de Gestión de Solicitudes Universitarias fue desarrollado utilizando:
+
+- **Python 3.11:** lenguaje de programación.
+- **FastAPI:** framework para el desarrollo de la API REST.
+- **SQLAlchemy:** ORM para la interacción con la base de datos.
+- **PostgreSQL:** sistema gestor de base de datos.
+- **Neon:** servicio en la nube donde se encuentra alojada la base de datos.
+- **Render:** plataforma utilizada para desplegar el backend.
+
+## 2. Requisitos previos
+
+Para ejecutar el backend localmente se necesita:
+
+- Python 3.11 o superior.
+- Git.
+- Acceso a internet.
+- Credenciales de conexión a la base de datos de Neon.
+
+## 3. Clonar el repositorio
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/Causa-IA/sistema-solicitudes-universitaria.git
+```
+
+Ingresar a la carpeta del backend:
+
+```bash
+cd sistema-solicitudes-universitaria/backend
+```
+
+## 4. Crear el entorno virtual
+
+Crear el entorno virtual:
+
+```bash
+python -m venv venv
+```
+
+Activarlo en Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+## 5. Instalar las dependencias
+
+Instalar las dependencias del proyecto:
+
+```bash
+pip install -r requirements.txt
+```
+
+## 6. Configurar las variables de entorno
+
+Crear un archivo `.env` en la carpeta del backend y configurar las variables de entorno necesarias para el funcionamiento de la aplicación.
+
+Se debe incluir la variable `DATABASE_URL` con la cadena de conexión proporcionada por Neon.
+
+**Nota:** No se deben compartir ni subir al repositorio las credenciales de conexión, claves secretas u otros datos sensibles.
+
+## 7. Ejecutar el backend localmente
+
+Para iniciar el servidor de desarrollo, ejecutar:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+La documentación interactiva de la API estará disponible en:
+
+- **Swagger UI:** http://127.0.0.1:8000/docs
+
+## 8. Despliegue en la nube
+
+El backend se encuentra desplegado en **Render**, plataforma utilizada para alojar y ejecutar la API de FastAPI.
+
+El comando de inicio configurado en Render es:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+La base de datos utiliza **PostgreSQL** y se encuentra alojada en la nube mediante **Neon**. La conexión entre Render y Neon se realiza mediante la variable de entorno `DATABASE_URL`, configurada en el servicio de Render.
+
+De esta manera, el backend y la base de datos están disponibles en la nube, sin necesidad de ejecutar estos servicios en el equipo del usuario.
+
+
 # Sistema de Solicitudes Universitaria – Frontend
 
 ## 1. Descripción
