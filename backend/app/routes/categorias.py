@@ -40,7 +40,7 @@ def crear_categoria(datos: CategoriaCrear, db: Session = Depends(get_db)):
 @router.get(
     "/", 
     response_model=list[CategoriaRespuesta], 
-    dependencies=[Depends(permitir_roles("Administrador, Estudiante"))])
+    dependencies=[Depends(permitir_roles("Administrador", "Estudiante"))])
 def listar_categorias(db: Session = Depends(get_db)):
     return db.query(Categoria).all()
 
