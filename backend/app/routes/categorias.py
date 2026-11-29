@@ -14,7 +14,6 @@ from app.core.dependencies import permitir_roles
 router = APIRouter(
     prefix="/categorias",
     tags=["Categorías"],
-    dependencies=[Depends(permitir_roles("Administrador"))]
 )
 
 
@@ -34,7 +33,10 @@ def crear_categoria(datos: CategoriaCrear, db: Session = Depends(get_db)):
     return categoria
 
 
-@router.get("/", response_model=list[CategoriaRespuesta])
+@router.get(
+    "/", 
+    response_model=list[CategoriaRespuesta], 
+    dependencies=[Depends(permitir_roles("Administrador, Estudiante"))])
 def listar_categorias(db: Session = Depends(get_db)):
     return db.query(Categoria).all()
 
