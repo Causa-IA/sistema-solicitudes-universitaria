@@ -17,7 +17,11 @@ router = APIRouter(
 )
 
 
-@router.post("/", response_model=CategoriaRespuesta)
+@router.post(
+    "/", 
+    response_model=CategoriaRespuesta,
+    dependencies=[Depends(permitir_roles("Administrador"))]
+)
 def crear_categoria(datos: CategoriaCrear, db: Session = Depends(get_db)):
     existente = db.query(Categoria).filter(
         Categoria.nombre == datos.nombre
@@ -41,7 +45,11 @@ def listar_categorias(db: Session = Depends(get_db)):
     return db.query(Categoria).all()
 
 
-@router.get("/{categoria_id}", response_model=CategoriaRespuesta)
+@router.get(
+    "/{categoria_id}",
+    response_model=CategoriaRespuesta,
+    dependencies=[Depends(permitir_roles("Administrador"))]
+    )
 def consultar_categoria(categoria_id: int, db: Session = Depends(get_db)):
     categoria = db.query(Categoria).filter(
         Categoria.id == categoria_id
@@ -53,7 +61,10 @@ def consultar_categoria(categoria_id: int, db: Session = Depends(get_db)):
     return categoria
 
 
-@router.put("/{categoria_id}", response_model=CategoriaRespuesta)
+@router.put(
+    "/{categoria_id}", 
+    response_model=CategoriaRespuesta,       
+    dependencies=[Depends(permitir_roles("Administrador"))])
 def actualizar_categoria(
     categoria_id: int,
     datos: CategoriaActualizar,
