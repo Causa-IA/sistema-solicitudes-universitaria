@@ -11,6 +11,8 @@ El backend del Sistema de Gestión de Solicitudes Universitarias fue desarrollad
 - **Neon:** servicio en la nube donde se encuentra alojada la base de datos.
 - **Render:** plataforma utilizada para desplegar el backend.
 
+---
+
 ## 2. Requisitos previos
 
 Para ejecutar el backend localmente se necesita:
