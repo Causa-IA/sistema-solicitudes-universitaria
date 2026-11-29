@@ -92,6 +92,7 @@ La base de datos utiliza **PostgreSQL** y se encuentra alojada en la nube median
 
 De esta manera, el backend y la base de datos están disponibles en la nube, sin necesidad de ejecutar estos servicios en el equipo del usuario.
 
+---
 
 # Sistema de Solicitudes Universitaria – Frontend
 
@@ -100,6 +101,8 @@ De esta manera, el backend y la base de datos están disponibles en la nube, sin
 El frontend es una aplicación web de página única desarrollada con **Svelte 5 y Vite**. Consume la API REST del backend (FastAPI) y ofrece una interfaz distinta para cada uno de los cuatro roles del sistema: Administrador, Estudiante, Funcionario y Supervisor.
 
 La autenticación utiliza tokens JWT y el control de acceso se aplica por rol tanto en el cliente como en el backend.
+
+---
 
 ## 2. Requisitos previos
 
@@ -110,6 +113,8 @@ La autenticación utiliza tokens JWT y el control de acceso se aplica por rol ta
 | Navegador | Chrome, Edge o Firefox actualizado | Abrir la aplicación |
 
 **Sistema operativo de referencia:** Windows con PowerShell.
+
+---
 
 ## 3. Instalación paso a paso
 
@@ -186,6 +191,8 @@ Usar alguno de los usuarios de prueba:
 | Funcionario | __________________ | __________________ |
 | Supervisor | __________________ | __________________ |
 
+---
+
 ## 4. Nota sobre el backend en Render
 
 El backend está alojado en el plan gratuito de Render, que suspende el servicio tras unos minutos sin uso.
@@ -193,6 +200,8 @@ El backend está alojado en el plan gratuito de Render, que suspende el servicio
 **La primera petición puede tardar hasta un minuto.**
 
 La pantalla de inicio de sesión muestra un aviso mientras espera. Para una demostración conviene abrir https://sistema-solicitudes-universitaria.onrender.com/ un minuto antes.
+
+---
 
 ## 5. Uso del sistema por rol
 
@@ -215,6 +224,8 @@ Una solicitud cerrada puede reabrirse (`REABIERTA`) solo por un administrador o 
 
 Cada cambio de estado queda registrado en el historial con fecha, usuario y observación.
 
+---
+
 ## 6. Arquitectura del frontend
 
 | Ruta | Contenido |
@@ -225,6 +236,8 @@ Cada cambio de estado queda registrado en el historial con fecha, usuario y obse
 | `src/lib/config.js` | Roles, identificadores de rol y prioridades. |
 | `src/pages/` | Pantallas de la aplicación. |
 | `src/components/` | Componentes reutilizables. |
+
+---
 
 ## 7. Ejecución opcional del backend local
 
@@ -253,6 +266,9 @@ Finalmente, reiniciar el frontend con:
 ```bash
 npm run dev
 ```
+
+---
+
 
 ## 8. Solución de problemas
 
